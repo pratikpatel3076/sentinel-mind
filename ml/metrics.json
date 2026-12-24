@@ -1,0 +1,260 @@
+{
+  "dataset": {
+    "name": "cfahlgren1/crema-d",
+    "revision": "b7d5beded69285eb5eb6a1c6894a5b0ad17cab92",
+    "actors": {
+      "train": 59,
+      "validation": 14,
+      "test": 18
+    },
+    "clips": {
+      "train": 4832,
+      "validation": 1146,
+      "test": 1463
+    },
+    "left_out": [
+      "1076_MTI_SAD_XX.wav"
+    ],
+    "sentences_in_both_train_and_test": 12
+  },
+  "encoder": {
+    "name": "microsoft/wavlm-base-plus",
+    "revision": "4c66d4806a428f2e922ccfa1a962776e232d487b"
+  },
+  "chosen_on_validation": {
+    "hidden": 256,
+    "dropout": 0.5,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "mfcc_logistic_regression_c": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "test": {
+    "model": {
+      "accuracy": {
+        "mean": 0.7279562542720438,
+        "std": 0.0032780803303572945,
+        "per_seed": [
+          0.7245386192754614,
+          0.7286397812713602,
+          0.7245386192754614,
+          0.7313738892686261,
+          0.7306903622693096
+        ]
+      },
+      "accuracy_95_interval_over_actors": [
+        0.6751832706766917,
+        0.7785462511405687
+      ],
+      "accuracy_by_actor": {
+        "lowest": 0.5097560975609756,
+        "highest": 0.875609756097561
+      },
+      "macro_f1": {
+        "mean": 0.7291124410007875,
+        "std": 0.0033019827811412335,
+        "per_seed": [
+          0.725827987387107,
+          0.7306784910304497,
+          0.7252816721542453,
+          0.7322748194441383,
+          0.7314992349879973
+        ]
+      },
+      "recall": {
+        "anger": {
+          "mean": 0.8400000000000001,
+          "std": 0.010583005244258372,
+          "per_seed": [
+            0.836,
+            0.824,
+            0.852,
+            0.844,
+            0.844
+          ]
+        },
+        "disgust": {
+          "mean": 0.6592,
+          "std": 0.03266802718255265,
+          "per_seed": [
+            0.656,
+            0.64,
+            0.636,
+            0.716,
+            0.648
+          ]
+        },
+        "fear": {
+          "mean": 0.616,
+          "std": 0.02172556098240045,
+          "per_seed": [
+            0.608,
+            0.648,
+            0.588,
+            0.62,
+            0.616
+          ]
+        },
+        "happiness": {
+          "mean": 0.7656000000000001,
+          "std": 0.022378561169119,
+          "per_seed": [
+            0.768,
+            0.788,
+            0.772,
+            0.728,
+            0.772
+          ]
+        },
+        "neutral": {
+          "mean": 0.8403755868544602,
+          "std": 0.01756646660457249,
+          "per_seed": [
+            0.8262910798122066,
+            0.8262910798122066,
+            0.8309859154929577,
+            0.863849765258216,
+            0.8544600938967136
+          ]
+        },
+        "sadness": {
+          "mean": 0.6632,
+          "std": 0.01752712184016533,
+          "per_seed": [
+            0.668,
+            0.66,
+            0.684,
+            0.636,
+            0.668
+          ]
+        }
+      },
+      "anger_or_fear_auc": {
+        "mean": 0.9260390446521288,
+        "std": 0.0007655405734909269,
+        "per_seed": [
+          0.9271713395638629,
+          0.9264008307372794,
+          0.9253997923156803,
+          0.9258920041536864,
+          0.9253312564901349
+        ]
+      },
+      "confusion_matrix": {
+        "note": "rows are the true emotion, columns the guess, added up over the five seeds",
+        "labels": [
+          "anger",
+          "disgust",
+          "fear",
+          "happiness",
+          "neutral",
+          "sadness"
+        ],
+        "counts": [
+          [
+            1050,
+            60,
+            28,
+            75,
+            30,
+            7
+          ],
+          [
+            67,
+            824,
+            63,
+            93,
+            31,
+            172
+          ],
+          [
+            45,
+            77,
+            770,
+            101,
+            53,
+            204
+          ],
+          [
+            57,
+            83,
+            50,
+            957,
+            48,
+            55
+          ],
+          [
+            2,
+            46,
+            33,
+            10,
+            895,
+            79
+          ],
+          [
+            4,
+            170,
+            112,
+            9,
+            126,
+            829
+          ]
+        ]
+      }
+    },
+    "model_in_the_api": {
+      "version": "wavlm-base-plus-crema-d-d97da9bb",
+      "seed": 0,
+      "accuracy": 0.7245386192754614,
+      "macro_f1": 0.725827987387107,
+      "recall": {
+        "anger": 0.836,
+        "disgust": 0.656,
+        "fear": 0.608,
+        "happiness": 0.768,
+        "neutral": 0.8262910798122066,
+        "sadness": 0.668
+      },
+      "anger_or_fear_auc": 0.9271713395638629
+    },
+    "always_most_common_class": {
+      "class": "anger",
+      "accuracy": 0.17088174982911825,
+      "macro_f1": 0.04864759680871764,
+      "recall": {
+        "anger": 1.0,
+        "disgust": 0.0,
+        "fear": 0.0,
+        "happiness": 0.0,
+        "neutral": 0.0,
+        "sadness": 0.0
+      }
+    },
+    "mfcc_logistic_regression": {
+      "accuracy": 0.5215311004784688,
+      "macro_f1": 0.5187567887874992,
+      "recall": {
+        "anger": 0.668,
+        "disgust": 0.36,
+        "fear": 0.492,
+        "happiness": 0.488,
+        "neutral": 0.48826291079812206,
+        "sadness": 0.628
+      }
+    },
+    "old_voice_stress": {
+      "anger_or_fear_auc": 0.5572294911734164,
+      "clips_scored": 1463
+    }
+  },
+  "human_listeners_voice_only": {
+    "accuracy": 0.409,
+    "source": "Cao et al., 2014, all of CREMA-D, not this test split"
+  }
+}

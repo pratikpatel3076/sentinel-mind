@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getHistory } from '../api/client';
 
-export function useStudentHistory(studentId) {
+export function useStudentHistory(studentId, refreshTrigger) {
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -22,7 +22,7 @@ export function useStudentHistory(studentId) {
         if (!cancelled) setLoading(false);
       });
     return () => { cancelled = true; };
-  }, [studentId]);
+  }, [studentId, refreshTrigger]);
 
   return { history, loading, error };
 }

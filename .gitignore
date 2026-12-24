@@ -34,3 +34,6 @@ logs/
 # MongoDB data
 data/
 *.mongodb
+
+# Downloaded data and cached features
+ml/cache/

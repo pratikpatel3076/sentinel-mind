@@ -17,10 +17,9 @@ export async function getHistory(studentId) {
   return res.data;
 }
 
-export async function analyzeStudent(studentId, frameBlob, audioBlob) {
+export async function analyzeStudent(studentId, audioBlob) {
   const form = new FormData();
-  form.append('frame', frameBlob, 'frame.jpg');
-  form.append('audio', audioBlob, 'audio.wav');
+  form.append('audio', audioBlob, 'audio.webm');
   const res = await api.post(`/analyze/${studentId}`, form);
   if (res.status !== 200) throw new Error('Analysis failed');
   return res.data;

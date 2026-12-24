@@ -1,13 +1,12 @@
-import random
 import pymongo
-from datetime import datetime, timedelta
 
 
 def seed():
     client = pymongo.MongoClient("mongodb://localhost:27017")
     db = client["sentinelmind"]
 
-    db.scores.drop()
+    db.scores.drop()  # stress scores from the version before the emotion model
+    db.results.drop()
     db.students.drop()
 
     students = [
@@ -21,49 +20,10 @@ def seed():
         ("S008", "Kavya Iyer"),
     ]
 
-    now = datetime.utcnow()
-    scores_docs = []
-    student_data = []
+    # Names only. Results come from the model, so none are made up here.
+    db.students.insert_many([{"student_id": sid, "name": name} for sid, name in students])
 
-    for sid, name in students:
-        if sid in ("S001", "S002"):
-            low, high = 65, 90
-        elif sid in ("S003", "S004"):
-            low, high = 35, 65
-        else:
-            low, high = 10, 40
-
-        latest_score = None
-        latest_alert = False
-        latest_ts = None
-        for i in range(30):
-            ts = now - timedelta(days=7) + timedelta(hours=i * 5 + random.randint(0, 4))
-            score = random.randint(low, high)
-            alert = score > 70
-            scores_docs.append({
-                "student_id": sid,
-                "stress_index": score,
-                "timestamp": ts,
-                "alert": alert,
-            })
-            if latest_ts is None or ts > latest_ts:
-                latest_score = score
-                latest_alert = alert
-                latest_ts = ts
-
-        student_data.append({
-            "student_id": sid,
-            "name": name,
-            "latest_score": latest_score,
-            "alert": latest_alert,
-            "last_updated": latest_ts,
-        })
-
-    db.scores.insert_many(scores_docs)
-    for s in student_data:
-        db.students.insert_one(s)
-
-    print(f"Seeded {len(scores_docs)} score documents for {len(student_data)} students")
+    print(f"Seeded {len(students)} students")
 
 
 if __name__ == "__main__":

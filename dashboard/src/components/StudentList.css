@@ -56,28 +56,6 @@
   color: var(--text-secondary);
 }
 
-.student-row-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.score-badge {
-  font-size: 18px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.alert-pill {
-  background: var(--red);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
 .student-list-error {
   padding: 20px;
   display: flex;
