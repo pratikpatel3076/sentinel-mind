@@ -21,7 +21,7 @@ app = FastAPI(title="SentinelMind API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -45,6 +45,9 @@ async def analyze_student(student_id: str, frame: UploadFile = File(...), audio:
         finally:
             os.unlink(tmp_path)
 
+        if face_score is None and voice_score is None:
+            raise HTTPException(status_code=422, detail="No face in the photo, and the recording could not be read. Nothing was saved.")
+
         stress_index = fuse_scores(face_score, voice_score)
         alert = stress_index > 70
         now = datetime.utcnow()
@@ -60,11 +63,10 @@ async def analyze_student(student_id: str, frame: UploadFile = File(...), audio:
             {"student_id": student_id},
             {"$set": {
                 "student_id": student_id,
-                "name": f"Student {student_id}",
                 "latest_score": stress_index,
                 "alert": alert,
                 "last_updated": now,
-            }},
+            }, "$setOnInsert": {"name": f"Student {student_id}"}},
             upsert=True,
         )
 
@@ -75,6 +77,8 @@ async def analyze_student(student_id: str, frame: UploadFile = File(...), audio:
             "timestamp": now.isoformat(),
         }
 
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 

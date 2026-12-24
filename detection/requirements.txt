@@ -1,6 +1,6 @@
-librosa
+librosa<1
 numpy
-opencv-python
+opencv-python<5
 fastapi
 uvicorn
 pymongo

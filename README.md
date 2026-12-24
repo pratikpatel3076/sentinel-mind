@@ -19,6 +19,8 @@ uvicorn api.main:app --reload --port 8000
 
 Note: all Python dependencies — including FastAPI, Uvicorn, and PyMongo for the API layer — are declared together in `detection/requirements.txt`.
 
+Install [ffmpeg](https://ffmpeg.org/download.html) too. Browsers record in WebM, which the server can only read with ffmpeg; without it, only the photo counts towards the score.
+
 ## Frontend Setup
 
 ```bash
