@@ -42,7 +42,7 @@ A frozen [WavLM base+](https://huggingface.co/microsoft/wavlm-base-plus) turns t
 ## Prerequisites
 
 - Python 3.10+
-- Node.js 18+
+- Node.js 20.19+ or 22.12+
 - MongoDB running on localhost:27017
 - [ffmpeg](https://ffmpeg.org/download.html), which the server uses to read recordings
 
