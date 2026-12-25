@@ -1,43 +1,32 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useStudentHistory } from '../hooks/useStudentHistory';
-import StressGauge from './StressGauge';
-import TrendChart from './TrendChart';
-import LiveMonitor from './LiveMonitor';
+import EmotionBars from './EmotionBars';
+import PastResults from './PastResults';
+import VoiceRecorder from './VoiceRecorder';
 import './DetailPanel.css';
 
-function formatTimestamp(ts) {
-  try {
-    const d = new Date(ts);
-    return d.toLocaleString();
-  } catch {
-    return '-';
-  }
-}
-
-export default function DetailPanel({ studentId, onAnalysisComplete }) {
-  const { history, loading, error } = useStudentHistory(studentId);
-  const latestScore = history.length > 0 ? history[0].stress_index : 0;
-  const latestTimestamp = history.length > 0 ? history[0].timestamp : null;
+export default function DetailPanel({ studentId }) {
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const { history, loading, error } = useStudentHistory(studentId, refreshTrigger);
+  const latest = history[0];
 
   return (
     <div className="detail-panel">
       <div className="detail-header">
         <h2 className="detail-title">{studentId}</h2>
         <div className="detail-subtitle">
-          {latestTimestamp ? `Last updated: ${formatTimestamp(latestTimestamp)}` : 'No data yet'}
+          {latest ? `Last updated: ${new Date(latest.timestamp).toLocaleString()}` : 'No data yet'}
         </div>
       </div>
-      <div className="detail-body">
-        <div className="detail-left">
-          <StressGauge score={latestScore} />
+      {error && <div className="detail-error">{error}</div>}
+      {loading && !history.length && <div className="detail-loading">Loading history...</div>}
+      {!error && (!loading || history.length > 0) && (
+        <div className="detail-body">
+          <EmotionBars probabilities={latest?.probabilities} />
+          <PastResults history={history} />
         </div>
-        <div className="detail-right">
-          {loading && <div className="detail-loading">Loading history...</div>}
-          {error && <div className="detail-error">{error}</div>}
-          {!loading && !error && <TrendChart history={history} />}
-        </div>
-      </div>
-      <LiveMonitor selectedStudent={studentId} onAnalysisComplete={onAnalysisComplete} />
+      )}
+      <VoiceRecorder studentId={studentId} onResult={() => setRefreshTrigger((t) => t + 1)} />
     </div>
   );
 }

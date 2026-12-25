@@ -1,9 +1,7 @@
-librosa<1
+torch
+transformers
 numpy
-opencv-python<5
 fastapi
 uvicorn
 pymongo
 python-multipart
-scipy
-soundfile

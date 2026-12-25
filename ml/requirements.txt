@@ -1,0 +1,5 @@
+# To train and measure the model, on top of detection/requirements.txt
+huggingface_hub
+pyarrow
+librosa<1
+scikit-learn

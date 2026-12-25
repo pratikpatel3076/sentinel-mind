@@ -27,22 +27,9 @@
 
 .detail-body {
   display: grid;
-  grid-template-columns: 220px 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: start;
-}
-
-.detail-left {
-  display: flex;
-  justify-content: center;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 16px;
-}
-
-.detail-right {
-  min-height: 260px;
 }
 
 .detail-loading {
