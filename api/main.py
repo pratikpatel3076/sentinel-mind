@@ -8,6 +8,7 @@ from pymongo import MongoClient
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+from api import auth
 from detection.pipeline import EmotionModel
 from ml.model import UnreadableAudio
 
@@ -24,7 +25,10 @@ async def lifespan(app):
 
 
 app = FastAPI(title="SentinelMind API", lifespan=lifespan)
+app.include_router(auth.router)
 
+# Added before CORS, so that the dashboard can read a refusal.
+app.middleware("http")(auth.require_login)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],

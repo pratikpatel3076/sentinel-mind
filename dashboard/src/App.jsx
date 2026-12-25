@@ -1,10 +1,17 @@
 import React, { useState, useCallback } from 'react';
 import StudentList from './components/StudentList';
 import DetailPanel from './components/DetailPanel';
+import LoginScreen from './components/LoginScreen';
 import { useStudents } from './hooks/useStudents';
+import { loggedInName, logout } from './api/client';
 import './App.css';
 
 function App() {
+  const [name, setName] = useState(loggedInName);
+  return name ? <Dashboard name={name} /> : <LoginScreen onLogin={() => setName(loggedInName())} />;
+}
+
+function Dashboard({ name }) {
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   const { students, loading, error } = useStudents(refreshTrigger);
@@ -22,6 +29,10 @@ function App() {
       <header className="app-topbar">
         <div className="app-logo">SentinelMind</div>
         <div className="app-subtitle">Voice Emotion Guesses</div>
+        <div className="app-user">
+          <span>{name}</span>
+          <button type="button" onClick={logout}>Log out</button>
+        </div>
       </header>
       <div className="app-body">
         <div className="app-sidebar">

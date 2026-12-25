@@ -55,6 +55,12 @@ uvicorn api.main:app --reload --port 8000
 
 The first start downloads WavLM from Hugging Face. On Linux, pip installs PyTorch with several GB of GPU libraries; to skip those, run `pip install torch --index-url https://download.pytorch.org/whl/cpu` first.
 
+The server prints the login for the dashboard: user `staff` and a random password that changes at every start.
+
+To choose your own logins, set `STAFF_LOGINS` before you start the server, for example `STAFF_LOGINS=asha:password1,ravi:password2`. Passwords cannot contain a comma.
+
+A session ends after 8 hours, when you log out, or when the server restarts. Run a single server process, because each one keeps its own sessions. Online, serve the app over HTTPS only; otherwise passwords and recordings can be read on the way.
+
 ## Frontend Setup
 
 ```bash
@@ -73,15 +79,19 @@ This deletes everything stored, including stress scores from older versions, and
 
 ## Usage
 
-1. Open http://localhost:3000
+1. Open http://localhost:3000 and log in
 2. Select a student from the sidebar
 3. Click **Record 3 seconds** and speak. Each click makes one recording.
 4. See the six probabilities and the student's past results
 
 ## API Endpoints
 
+Every endpoint except `/login` and `/health` needs the header `Authorization: Bearer <token>`.
+
 | Method | Endpoint | Description |
 | --- | --- | --- |
+| POST | `/login` | Send `{"name": "...", "password": "..."}`; returns the token. 10 wrong tries block an address for 15 minutes. |
+| POST | `/logout` | End this session |
 | POST | `/analyze/{student_id}` | Upload a recording as `audio`; returns the top emotion, all six probabilities and the model version. An unreadable or silent recording returns 422 and nothing is saved. |
 | GET | `/students` | Student ids and names, sorted by name |
 | GET | `/history/{student_id}` | A student's last 20 results |
@@ -89,7 +99,7 @@ This deletes everything stored, including stress scores from older versions, and
 
 ## Privacy
 
-Recordings are not kept: each one is written to a temporary file while it is read, then deleted. The database does store each student's **id and name**, and with that id every result: the emotion, the six probabilities, the model version and the time. So the results are personal data about a named person. The API has no login, so anyone who can reach port 8000 can read them.
+Recordings are not kept: each one is written to a temporary file while it is read, then deleted. The database does store each student's **id and name**, and with that id every result: the emotion, the six probabilities, the model version and the time. So the results are personal data about a named person. Everyone who logs in can read all of them.
 
 ## Train and measure the model again
 

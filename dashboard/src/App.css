@@ -27,6 +27,29 @@
   color: var(--text-secondary);
 }
 
+.app-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.app-user button {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.app-user button:hover {
+  background: var(--border);
+}
+
 .app-body {
   display: flex;
   flex: 1;

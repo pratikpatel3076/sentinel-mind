@@ -20,6 +20,8 @@ EMOTIONS = {"anger", "disgust", "fear", "happiness", "neutral", "sadness"}
 @pytest.fixture(scope="module")
 def client():
     with TestClient(app) as c:  # "with" runs the startup that loads the model
+        token = c.post("/login", json={"name": "asha", "password": "right"}).json()["token"]
+        c.headers["Authorization"] = f"Bearer {token}"
         yield c
 
 
